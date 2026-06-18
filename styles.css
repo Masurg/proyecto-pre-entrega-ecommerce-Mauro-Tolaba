@@ -90,6 +90,55 @@ footer {
     color: #333333;
 }
 
+/* CATEGORIAS INICIO */
+.categorias {
+    padding: 40px 20px;
+}
+
+.categorias__titulo {
+    text-align: center;
+    font-family: Outfit, sans-serif;
+    color: #8c52ff;
+    margin-bottom: 30px;
+}
+
+.categorias__lista {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.categorias__tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 140px;
+    height: 140px;
+    border: 2px solid #8c52ff;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.categorias__icono {
+    font-size: 40px;
+    color: #8c52ff;
+}
+
+.categorias__nombre {
+    font-family: Outfit, sans-serif;
+    font-size: 16px;
+    color:#333333;
+}
+
+.categorias__tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(140, 82, 255, 0.2);
+}
+
 /* PRODUCTOS */
 
 .productos {
