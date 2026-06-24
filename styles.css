@@ -90,6 +90,55 @@ footer {
     color: #333333;
 }
 
+/* PRODUCTO EN TENDENCIA */
+.tendencias {
+    padding: 40px 20px;
+}
+
+.tendencias__titulo {
+    font-family: Outfit, sans-serif;
+    color: #8c52ff;
+    margin-bottom: 24px;
+}
+
+.tendencias__contenedor {
+    display:flex;
+    gap: 20px;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+}
+
+.tendencias__tarjeta {
+    min-width: 220px;
+    border: 1px solid #e0d4ff;
+    border-radius: 12px;
+    padding: 16px;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+
+.tendencias__imagen {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tendencias__nombre {
+    font-family: Outfit, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #8c52ff;
+    margin-top: 6px;
+}
+
+.tendencias__tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(140, 82, 255, 0.2);
+}
+
 /* CATEGORIAS INICIO */
 .categorias {
     padding: 40px 20px;
