@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>Contacto - MatShop</title>
+
+    <meta name="description" content="Contactate con Mat Shop para consultas sobre productos, envíos o pedidos especiales.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,33 +18,49 @@
 </head>
 <body>
     <header>
-        <img src="../imagenes/logo.png" alt="Logo Mat Shop" width="200">
+        <img src="./imagenes/logo.png" alt="Logo Mat Shop" class="header__logo">
         <h1>Mat Shop</h1>
         <h2>Tienda Multirubro</h2>
     </header>
 
     <nav class="nav">
-        <ul class="nav__lista">
+
+        <button id="boton-hamburguesa" class="nav__hamburguesa" type="button" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+
+
+        <ul class="nav__lista" id="nav-lista">
             <li class="nav__item"><a class="nav__enlace" href="../index.html">Inicio</a></li>
-            <li class="nav__item"><a class="nav__enlace" href="./categorias.html">Categorías</a></li>
-            <li class="nav__item"><a class="nav__enlace" href="./contacto.html">Contacto</a></li>
+            <li class="nav__item"><a class="nav__enlace" href="../paginas/categorias.html">Categorías</a></li>
+            <li class="nav__item"><a class="nav__enlace" href="../paginas/contacto.html">Contacto</a></li>
+            <li class="nav__item nav__item--carrito">
+                <button id="boton-carrito" class="nav__enlace nav__carrito-boton" type="button">
+                    <i class="fas fa-cart-shopping"></i>
+                    Carrito (<span id="contador-carrito">0</span>)
+                </button>
+
+                <div id="carrito-desplegable" class="carrito-desplegable" hidden>
+                    <ul id="lista-carrito" class="carrito-desplegable__lista"></ul>
+                    <p class="carrito-desplegable__total">Total: $<span id="carrito-total">0</span></p>
+                    <button id="vaciar-carrito" class="carrito-desplegable__vaciar" type="button">Vaciar carrito</button>
+                </div>
+            </li>
         </ul>
     </nav>
 
-    <main>
-        <h2>Contacto</h2>
-        <p>¿Tienes alguna pregunta o comentario? ¡Estamos aquí para ayudarte!</p>
+    <main class="contacto">
+        <h2 class="contacto__titulo">Contacto</h2>
+        <p class="contacto__intro">¿Tienes alguna pregunta o comentario? ¡Estamos aquí para ayudarte!</p>
 
-        <form action="https://formspree.io/f/xjgllplb" method="post">
+        <form id="form-contacto" action="https://formspree.io/f/xjgllplb" method="post" novalidate class="contacto__form">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" 
-            placeholder="Ej: Maria Garcia" required>
-            <br>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Maria Garcia" required>
+            <span class="error-mensaje" id="error-nombre"></span>
 
             <label for="email">Correo Electronico</label>
-            <input type="email" id="email" name="email" 
-            placeholder="Ej: maria.garcia@email.com" required>
-            <br>
+            <input type="email" id="email" name="email" placeholder="Ej: maria.garcia@email.com" required>
+            <span class="error-mensaje" id="error-email"></span>
 
             <label for="categoria">Categoría:</label>
             <select name="categoria" id="categoria" required>
@@ -53,21 +71,16 @@
                 <option value="peluches">Peluches</option>
                 <option value="mochilas">Mochilas</option>
             </select>
-            <br>
 
             <label for="mensaje">Tu consulta:</label>
-            <br>
-            <textarea name="mensaje" id="mensaje" rows="4" 
-            minlength="10" maxlength="500" 
-            placeholder="Escribinos tu consulta sobre el producto..." required></textarea>
-            <br>
+            <textarea name="mensaje" id="mensaje" rows="4" minlength="10" maxlength="500" placeholder="Escribinos tu consulta sobre el producto..." required></textarea>
+            <span class="error-mensaje" id="error-mensaje-campo"></span>
 
-            <button type="submit">Enviar Consulta</button>
-
+            <button type="submit" class="contacto__boton">Enviar Consulta</button>
         </form>
 
-        <h2>Consultas Respondidas</h2>
-        <table border="1">
+        <h2 class="contacto__titulo">Consultas Respondidas</h2>
+        <table class="contacto__tabla">
             <caption>Historial de consultas de clientes</caption>
 
             <thead>
@@ -112,5 +125,6 @@
         </a>
 
     </footer>
+    <script src="../script.js"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@
     
     <title>Inicio - Mat Shop</title>
     
+    <meta name="description" content="Mat Shop: tienda online multirubro con cremas, perfumes, libros, peluches y mochilas. Envíos y atención personalizada.">
+    <meta name="keywords" content="mat shop, tienda online, cremas, perfumes, libros, peluches, mochilas, ecommerce">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
@@ -16,21 +19,39 @@
 </head>
 <body>
     <header>
-        <img src="./imagenes/logo.png" alt="Logo Mat Shop" width="200">
+        <img src="./imagenes/logo.png" alt="Logo Mat Shop" class="header__logo">
         <h1>Mat Shop</h1>
         <h2>Tienda Multirubro</h2>
     </header>
 
     <nav class="nav">
-        <ul class="nav__lista">
+
+        <button id="boton-hamburguesa" class="nav__hamburguesa" type="button" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+
+
+        <ul class="nav__lista" id="nav-lista">
             <li class="nav__item"><a class="nav__enlace" href="#">Inicio</a></li>
             <li class="nav__item"><a class="nav__enlace" href="./paginas/categorias.html">Categorías</a></li>
             <li class="nav__item"><a class="nav__enlace" href="./paginas/contacto.html">Contacto</a></li>
+            <li class="nav__item nav__item--carrito">
+                <button id="boton-carrito" class="nav__enlace nav__carrito-boton" type="button">
+                    <i class="fas fa-cart-shopping"></i>
+                    Carrito (<span id="contador-carrito">0</span>)
+                </button>
+
+                <div id="carrito-desplegable" class="carrito-desplegable" hidden>
+                    <ul id="lista-carrito" class="carrito-desplegable__lista"></ul>
+                    <p class="carrito-desplegable__total">Total: $<span id="carrito-total">0</span></p>
+                    <button id="vaciar-carrito" class="carrito-desplegable__vaciar" type="button">Vaciar carrito</button>
+                </div>
+            </li>
         </ul>
     </nav>
 
     <main>
-        <h2>Productos en Tendencia</h2>
+        <h2 class="destacado__titulo">Producto Destacado</h2>
 
         <section class="tendencia">
             <video class="tendencia__video" autoplay muted loop>
@@ -73,28 +94,15 @@
 
         <section class="tendencias">
             <h2 class="tendencias__titulo">Productos en Tendencia</h2>
+            <p class="tendencias__subtitulo">Los favoritos de nuestros clientes, elegidos para vos</p>
 
-            <div class="tendencias__contenedor">
-
-                <div class="tendencias__tarjeta">
-                    <img class="tendencias__imagen" src="./imagenes/queridayo2.png" alt="Libro Querida Yo">
-                    <h3 class="tendencias__nombre">Querida Yo</h3>
-                    <p class="tendencias__precio">$22.000</p>
-                </div>
-
-                <div class="tendencias__tarjeta">
-                    <img class="tendencias__imagen" src="./imagenes/PensarDemasiado.png" alt="Libro Pensar Demasiado">
-                    <h3 class="tendencias__nombre">Pensar Demasiado</h3>
-                    <p class="tendencias__precio">$25.000</p>
-                </div>
-
-                <div class="tendencias__tarjeta">
-                    <img class="tendencias__imagen" src="./imagenes/ElArtista.png" alt="Libro El Artista">
-                    <h3 class="tendencias__nombre">El Artista</h3>
-                    <p class="tendencias__precio">$20.000</p>
-                </div>
-
+            <div class="tendencias__contenedor" id="contenedor-productos">
             </div>
+        </section>
+
+        <section class="api-productos">
+            <h2 class="api-productos__titulo">Catálogo Externo (Demo API)</h2>
+            <div id="productos-container" class="api-productos__contenedor"></div>
         </section>
 
         <section class="resenas">
@@ -119,6 +127,7 @@
                 <p>"Excelente servicio y productos de calidad. Recomiendo Mat Shop."</p>
             </section>
         </section>
+
     </main>
 
     <footer>
@@ -133,6 +142,6 @@
             <i class="fab fa-facebook-f"></i>
         </a>
     </footer>
-
+    <script src="./script.js"></script>
 </body>
 </html>

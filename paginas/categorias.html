@@ -5,31 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categoria - MAT Shop</title>
 
+    <meta name="description" content="Explorá el catálogo de productos de Mat Shop: libros, cremas, perfumes y más, con precios claros y compra fácil.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
     <header>
-        <img src="../imagenes/logo.png" alt="Logo Mat Shop" width="200">
+        <img src="./imagenes/logo.png" alt="Logo Mat Shop" class="header__logo">
         <h1>Mat Shop</h1>
         <h2>Tienda Multirubro</h2>
     </header>
 
     <nav class="nav">
-        <ul class="nav__lista">
+
+        <button id="boton-hamburguesa" class="nav__hamburguesa" type="button" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+
+
+        <ul class="nav__lista" id="nav-lista">
             <li class="nav__item"><a class="nav__enlace" href="../index.html">Inicio</a></li>
-            <li class="nav__item"><a class="nav__enlace" href="./categorias.html">Categorias</a></li>
-            <li class="nav__item"><a class="nav__enlace" href="./contacto.html">Contacto</a></li>
+            <li class="nav__item"><a class="nav__enlace" href="../paginas/categorias.html">Categorías</a></li>
+            <li class="nav__item"><a class="nav__enlace" href="../paginas/contacto.html">Contacto</a></li>
+            <li class="nav__item nav__item--carrito">
+                <button id="boton-carrito" class="nav__enlace nav__carrito-boton" type="button">
+                    <i class="fas fa-cart-shopping"></i>
+                    Carrito (<span id="contador-carrito">0</span>)
+                </button>
+
+                <div id="carrito-desplegable" class="carrito-desplegable" hidden>
+                    <ul id="lista-carrito" class="carrito-desplegable__lista"></ul>
+                    <p class="carrito-desplegable__total">Total: $<span id="carrito-total">0</span></p>
+                    <button id="vaciar-carrito" class="carrito-desplegable__vaciar" type="button">Vaciar carrito</button>
+                </div>
+            </li>
         </ul>
     </nav>
 
     <main>
-        <h2>Nuestra Categorias</h2>
+        <main class="pagina-productos">
+            <h2 class="pagina-productos__titulo">Nuestros Productos</h2>
+            <p class="pagina-productos__subtitulo">Descubrí nuestra selección de libros y productos para vos</p>
         <section class="productos">
 
             <article class="tarjeta">
@@ -37,9 +58,9 @@
                 <h3 class="tarjeta__nombre">Querida Yo</h3>
                 <p class="tarjeta__descripcion">Un libro de autoconocimiento y reflexión personal.</p>
                 <p class="tarjeta__precio">$5.000</p>
-                <button class="tarjeta__boton">
+                <button class="tarjeta__boton boton-agregar-carrito" data-id="101" data-nombre="Querida Yo" data-precio="5000">
                     <i class="fas fa-cart-shopping"></i> Agregar al carrito
-                </button> 
+                </button>
             </article>
 
             <article class="tarjeta">
@@ -47,7 +68,7 @@
                 <h3 class="tarjeta__nombre">Pensar Demasiado</h3>
                 <p class="tarjeta__descripcion">Una guia para calmar la mente y vivir el presentt.</p>
                 <p class="tarjeta__precio">$4.500</p>
-                <button class="tarjeta__boton">
+                <button class="tarjeta__boton boton-agregar-carrito" data-id="102" data-nombre="Pensar Demasiado" data-precio="4500">
                     <i class="fas fa-cart-shopping"></i> Agregar al carrito
                 </button>
             </article>
@@ -57,7 +78,7 @@
                 <h3 class="tarjeta__nombre">El Artista</h3>
                 <p class="tarjeta__descripcion">Una historia sobre creatividad, pasion y superacion.</p>
                 <p class="tarjeta__precio">$4.800</p>
-                <button class="tarjeta__boton">
+                <button class="tarjeta__boton boton-agregar-carrito" data-id="103" data-nombre="El Artista" data-precio="4800">
                     <i class="fas fa-cart-shopping"></i> Agregar al carrito
                 </button>
             </article>
@@ -77,6 +98,6 @@
             <i class="fab fa-facebook-f"></i>
         </a>
     </footer>
-    
+    <script src="../script.js"></script>
 </body>
 </html>
